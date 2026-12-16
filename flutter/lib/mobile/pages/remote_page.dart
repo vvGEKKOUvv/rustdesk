@@ -1215,6 +1215,7 @@ class _KeyHelpToolsState extends State<KeyHelpTools> {
   final _itemKeys = <GlobalKey>[];
   static const _itemsOptionKey = 'mobile-key-layout';
   static const _addedAZOptionKey = 'mobile-key-layout-added-az';
+  static const _addedShiftEnterOptionKey = 'mobile-key-layout-added-shift-enter';
   final _keyboardVisibilityController = KeyboardVisibilityController();
   final _key = GlobalKey();
 
@@ -1225,6 +1226,7 @@ class _KeyHelpToolsState extends State<KeyHelpTools> {
           _KeyShortcut.builtin(id),
         for (final vk in ['VK_C', 'VK_V', 'VK_X', 'VK_S', 'VK_A', 'VK_Z'])
           _KeyShortcut(vk, ctrl: !isMac, win: isMac),
+        _KeyShortcut('VK_ENTER', shift: true),
       ];
 
   List<_KeyShortcut> _loadItems(bool isMac) {
@@ -1244,9 +1246,19 @@ class _KeyHelpToolsState extends State<KeyHelpTools> {
         bind.setLocalFlutterOption(k: _addedAZOptionKey, v: 'y');
         bind.setLocalFlutterOption(k: _itemsOptionKey, v: jsonEncode(items));
       }
+      // Shift+Enter も同様に一度だけ追加する
+      if (bind.getLocalFlutterOption(k: _addedShiftEnterOptionKey).isEmpty) {
+        if (!items.any((e) =>
+            e.vk == 'VK_ENTER' && e.shift && !e.ctrl && !e.alt && !e.win)) {
+          items.add(_KeyShortcut('VK_ENTER', shift: true));
+        }
+        bind.setLocalFlutterOption(k: _addedShiftEnterOptionKey, v: 'y');
+        bind.setLocalFlutterOption(k: _itemsOptionKey, v: jsonEncode(items));
+      }
       return items;
     } catch (_) {
       bind.setLocalFlutterOption(k: _addedAZOptionKey, v: 'y');
+      bind.setLocalFlutterOption(k: _addedShiftEnterOptionKey, v: 'y');
       return _defaultItems(isMac);
     }
   }
