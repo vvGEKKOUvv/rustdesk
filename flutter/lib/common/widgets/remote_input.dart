@@ -579,7 +579,7 @@ class _RawTouchGestureDetectorRegionState
         instance.onOneFingerPanStart =
             (DragStartDetails d) => onOneFingerPanStart(context, d);
         instance
-          ..gestureSettings = const DeviceGestureSettings(touchSlop: 4)
+          ..gestureSettings = const DeviceGestureSettings(touchSlop: 9)
           ..onOneFingerPanUpdate = onOneFingerPanUpdate
           ..onOneFingerPanEnd = onOneFingerPanEnd
           ..onOneFingerPanCancel = onOneFingerPanCancel
