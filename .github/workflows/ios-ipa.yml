@@ -15,7 +15,7 @@ jobs:
 
   build-ios-ipa:
     name: build unsigned ios ipa
-    runs-on: macos-latest
+    runs-on: macos-26-intel
     needs: [generate-bridge]
     steps:
       - name: Export GitHub Actions cache environment variables
